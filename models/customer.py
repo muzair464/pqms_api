@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from enum import Enum
 
@@ -25,7 +25,7 @@ class Customer(BaseModel):
         if self.service_start_time:
             delta = self.service_start_time - self.arrival_time
         else:
-            delta = datetime.now() - self.arrival_time
+            delta = datetime.now(timezone.utc) - self.arrival_time
         return int(delta.total_seconds() / 60)
 
     def get_service_duration_minutes(self) -> int:

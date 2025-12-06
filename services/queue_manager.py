@@ -1,6 +1,6 @@
 from typing import Dict, List, Optional
 from collections import deque
-from datetime import datetime
+from datetime import datetime, timezone
 from models.customer import Customer, CustomerStatus
 from models.counter import ServiceCounter
 
@@ -70,7 +70,7 @@ class QueueManager:
             ticket_number=ticket_number,
             name=name,
             service_type=service_type,
-            arrival_time=datetime.now()
+            arrival_time=datetime.now(timezone.utc)
         )
         
         # Find best counter
@@ -123,7 +123,7 @@ class QueueManager:
         
         customer = queue.popleft()
         customer.status = CustomerStatus.BEING_SERVED
-        customer.service_start_time = datetime.now()
+        customer.service_start_time = datetime.now(timezone.utc)
         
         counter.current_customer = customer
         counter.queue_size -= 1
@@ -141,7 +141,7 @@ class QueueManager:
             return False
         
         customer = counter.current_customer
-        customer.service_end_time = datetime.now()
+        customer.service_end_time = datetime.now(timezone.utc)
         customer.status = CustomerStatus.COMPLETED
         
         service_duration = customer.get_service_duration_minutes()

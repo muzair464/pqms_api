@@ -1,6 +1,6 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from datetime import datetime
+from datetime import datetime, timezone
 from routers import tickets, display, admin
 from ws_handlers.handlers import display_manager, admin_manager
 from services.queue_manager import QueueManager
@@ -46,7 +46,7 @@ async def health_check():
     
     return HealthResponse(
         status="healthy",
-        timestamp=datetime.now().isoformat(),
+        timestamp=datetime.now(timezone.utc).isoformat(),
         total_customers=len(queue_manager.all_customers),
         active_counters=active_counters
     )
